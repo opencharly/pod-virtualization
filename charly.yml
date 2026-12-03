@@ -174,7 +174,7 @@ virtualization:
             # alive instead of self-exiting on idle). priority=5 places it
             # ahead of every desktop service. No `user=` directive — the
             # daemon inherits supervisord's uid (root on charly-fedora/charly-arch,
-            # user on openclaw-desktop); qemu:///session keys off
+            # the user on a box whose supervisord runs as uid 1000); qemu:///session keys off
             # $XDG_RUNTIME_DIR so both work.
             - name: virtqemud
               exec: "/usr/sbin/virtqemud --timeout 0"
