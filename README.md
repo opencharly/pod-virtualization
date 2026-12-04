@@ -50,8 +50,7 @@ The candy's `check:` plan asserts `/usr/bin/virsh`, `/usr/bin/qemu-system-x86_64
 
 - `charly.yml` — the `virtualization:` candy entity (description, `distro`,
   `service`, `plan`) plus its `skill:` entity.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-CalVer history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
