@@ -2,12 +2,16 @@
 
 Standalone candy repo for the `virtualization` candy — the QEMU/KVM/libvirt
 stack for both supervisord and systemd init systems, with a distro-divergent
-daemon set. The candy lives in `charly.yml` at the repo root.
+daemon set. The candy lives in `candy/virtualization/charly.yml`, and its prerequisite,
+`libvirt-group`, in `candy/libvirt-group/charly.yml`.
 
 Canonical files:
 
-- `charly.yml` — the `virtualization:` candy entity (description, `distro`,
-  `service`, `plan`) and its `skill:` entity.
+- `charly.yml` — the root project: `discover: candy` and the `skill:` entity.
+- `candy/virtualization/charly.yml` — the `virtualization:` candy entity (description, `distro`,
+  `service`, `plan`).
+- `candy/libvirt-group/charly.yml` — the `libvirt` group, ordered ahead of the stack by
+  `require:`.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
 
@@ -44,8 +48,8 @@ Canonical files:
 
 ## Modify this repo
 
-- Edit the `virtualization:` candy entity in `charly.yml`; the `skill:` entity in
-  the same file is the owning skill's source — a candy change and its skill
+- Edit the `virtualization:` candy entity in `candy/virtualization/charly.yml`; the `skill:`
+  entity in the root `charly.yml` is the owning skill's source — a candy change and its skill
   change land together.
 - Preserve the **mixed `service:` polymorphism**: each daemon appears twice with
   the same `name:` — a `use_packaged: <unit>.socket` form and a custom `exec:`

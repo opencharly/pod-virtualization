@@ -40,6 +40,13 @@ charly-arch:
     - container-nesting     # donates /dev/fuse + /dev/net/tun (VMs need /dev/kvm)
 ```
 
+A candy that composes it directly names the candy inside the repository:
+
+```yaml
+candy:
+    - '@github.com/opencharly/pod-virtualization/candy/virtualization:<tag>'
+```
+
 ## Verification
 
 The candy's `check:` plan asserts `/usr/bin/virsh`, `/usr/bin/qemu-system-x86_64`,
@@ -48,8 +55,11 @@ The candy's `check:` plan asserts `/usr/bin/virsh`, `/usr/bin/qemu-system-x86_64
 
 ## Layout
 
-- `charly.yml` — the `virtualization:` candy entity (description, `distro`,
-  `service`, `plan`) plus its `skill:` entity.
+- `charly.yml` — the root project: `discover: candy` and the `skill:` entity.
+- `candy/virtualization/charly.yml` — the `virtualization:` candy entity (description, `distro`,
+  `service`, `plan`).
+- `candy/libvirt-group/charly.yml` — the `libvirt` group, ordered ahead of the stack by
+  `require:`.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
