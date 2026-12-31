@@ -1,6 +1,5 @@
-discover:
-    - path: candy
-      recursive: true
+repo: github.com/opencharly/pod-virtualization
+discover: [candy]
 
 virtualization-skill:
     skill:
